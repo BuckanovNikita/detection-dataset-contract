@@ -49,14 +49,13 @@ class ContractTests(unittest.TestCase):
             with self.subTest(case=case["name"]):
                 headers = case.get("headers", REQUIRED_COLUMNS)
 
-                def size(path):
-                    return case.get("image_sizes", {}).get(path.as_posix())
+                sizes = {PurePosixPath(path): dims for path, dims in case.get("image_sizes", {}).items()}
 
                 if case["published"] == "accept":
-                    validate_rows(headers, case["rows"], image_size=size)
+                    validate_rows(headers, case["rows"], image_size=sizes.get)
                 else:
                     with self.assertRaisesRegex(ContractError, case["error"]):
-                        validate_rows(headers, case["rows"], image_size=size)
+                        validate_rows(headers, case["rows"], image_size=sizes.get)
 
     def test_caller_resolves_paths_and_supplies_dimensions(self):
         row = ["001.png", "./data/001.png", "001", "0", "0", "32", "32", "train"]
