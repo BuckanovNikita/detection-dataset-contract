@@ -1,0 +1,11 @@
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12"]
+build-backend = "uv_build"
+
+[project]
+name = "detection-dataset-contract"
+version = "1.0.0"
+description = "Published detection dataset CSV and bundle format v1"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []

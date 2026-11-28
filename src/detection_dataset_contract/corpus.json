@@ -1,0 +1,439 @@
+[
+  {
+    "name": "literal numeric-looking class and image boundary",
+    "preparation": "retain literal cells",
+    "published": "accept",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "image_sizes": {
+      "a/001.png": [
+        32,
+        32
+      ]
+    }
+  },
+  {
+    "name": "empty background",
+    "preparation": "retain image",
+    "published": "accept",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "val"
+      ]
+    ]
+  },
+  {
+    "name": "reserved label",
+    "preparation": "resolve class identity before publication",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "background",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "reserved"
+  },
+  {
+    "name": "name claimed by two paths",
+    "preparation": "resolve path ownership",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ],
+      [
+        "001.png",
+        "b/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "conflicting"
+  },
+  {
+    "name": "image in two splits",
+    "preparation": "reconcile split assignment",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ],
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "test"
+      ]
+    ],
+    "error": "conflicting"
+  },
+  {
+    "name": "pending assignment",
+    "preparation": "allow pending assignment during preparation",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        ""
+      ]
+    ],
+    "error": "final split"
+  },
+  {
+    "name": "unknown final split",
+    "preparation": "correct split",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "validation"
+      ]
+    ],
+    "error": "final split"
+  },
+  {
+    "name": "incomplete box",
+    "preparation": "repair or remove invalid box",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "incomplete"
+  },
+  {
+    "name": "duplicate header",
+    "preparation": "resolve ambiguous header",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train",
+        "other"
+      ]
+    ],
+    "error": "duplicate",
+    "headers": [
+      "image_name",
+      "image_path",
+      "instance_label",
+      "bbox_x_tl",
+      "bbox_y_tl",
+      "bbox_x_br",
+      "bbox_y_br",
+      "split",
+      "image_name"
+    ]
+  },
+  {
+    "name": "second object with high precision",
+    "preparation": "retain exporter precision",
+    "published": "accept",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ],
+      [
+        "001.png",
+        "a/001.png",
+        "NA",
+        "1.0000000000000002",
+        "1",
+        "2",
+        "2",
+        "train"
+      ]
+    ]
+  },
+  {
+    "name": "duplicate numeric box",
+    "preparation": "deduplicate annotation",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ],
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0",
+        "0",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "duplicate"
+  },
+  {
+    "name": "duplicate background",
+    "preparation": "deduplicate background",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "val"
+      ],
+      [
+        "001.png",
+        "a/001.png",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "val"
+      ]
+    ],
+    "error": "duplicate"
+  },
+  {
+    "name": "background and box on same image",
+    "preparation": "reconcile background with annotations",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ],
+      [
+        "001.png",
+        "a/001.png",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "train"
+      ]
+    ],
+    "error": "mixed"
+  },
+  {
+    "name": "outside supplied width",
+    "preparation": "clip or remove before publication",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "33",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "bounds",
+    "image_sizes": {
+      "a/001.png": [
+        32,
+        32
+      ]
+    }
+  },
+  {
+    "name": "non-finite coordinate",
+    "preparation": "repair or remove invalid box",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "inf",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "finite"
+  },
+  {
+    "name": "collapsed box",
+    "preparation": "repair or remove invalid box",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "0",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "positive area"
+  },
+  {
+    "name": "empty dataset",
+    "preparation": "supply records",
+    "published": "reject",
+    "rows": [],
+    "error": "no data"
+  },
+  {
+    "name": "missing column",
+    "preparation": "restore split column",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32"
+      ]
+    ],
+    "error": "missing required",
+    "headers": [
+      "image_name",
+      "image_path",
+      "instance_label",
+      "bbox_x_tl",
+      "bbox_y_tl",
+      "bbox_x_br",
+      "bbox_y_br"
+    ]
+  },
+  {
+    "name": "short row",
+    "preparation": "supply missing cell",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/001.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32"
+      ]
+    ],
+    "error": "final split"
+  },
+  {
+    "name": "basename mismatch",
+    "preparation": "reconcile image reference",
+    "published": "reject",
+    "rows": [
+      [
+        "001.png",
+        "a/002.png",
+        "001",
+        "0.000000",
+        "0",
+        "32",
+        "32",
+        "train"
+      ]
+    ],
+    "error": "basename"
+  }
+]
