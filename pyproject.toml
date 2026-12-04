@@ -4,8 +4,22 @@ build-backend = "uv_build"
 
 [project]
 name = "detection-dataset-contract"
-version = "1.0.0"
+version = "1.0.1"
 description = "Published detection dataset CSV and bundle format v1"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Buckanov Nikita" }]
+keywords = ["dataset", "object-detection", "csv", "validation"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.urls]
+Repository = "https://github.com/sv-vibe/detection-dataset-contract"
+Issues = "https://github.com/sv-vibe/detection-dataset-contract/issues"
