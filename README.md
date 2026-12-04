@@ -3,7 +3,7 @@
 Пакет `detection-dataset-contract` определяет формат опубликованных аннотаций v1 для cveta2 и clearml-yolo. Для установки из приватного репозитория нужен доступ к нему.
 
 ```bash
-python -m pip install 'git+ssh://git@github.com/BuckanovNikita/detection-dataset-contract.git@v1.0.0'
+python -m pip install 'git+ssh://git@github.com/sv-vibe/detection-dataset-contract.git@v1.0.0'
 ```
 
 Функция `classify_inventory` принимает полный перечень относительных имён файлов. Поддерживаются отдельный `dataset.csv`, комплект с `dataset.yaml` и `tasks.yaml`, а также тот же комплект с `sources.tar.gz`. Для комплектов передайте разобранный исходный YAML в `validate_bundle_version`. Обязательное поле верхнего уровня `schema_version` содержит целое число 1.
