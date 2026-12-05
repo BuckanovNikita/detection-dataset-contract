@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "detection-dataset-contract"
-version = "1.0.1"
+version = "1.0.2"
 description = "Published detection dataset CSV and bundle format v1"
 readme = "README.md"
 requires-python = ">=3.12"
