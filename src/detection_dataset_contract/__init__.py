@@ -40,7 +40,7 @@ def classify_inventory(names: Iterable[str]) -> Inventory:
 
 
 def validate_bundle_version(metadata: object) -> None:
-    """Require the physically present integer field from decoded dataset.yaml."""
+    """Require the physically present integer schema_version field from decoded dataset.yaml."""
     value = metadata.get("schema_version") if isinstance(metadata, Mapping) else None
     if type(value) is not int or value != SCHEMA_VERSION:
         raise ContractError(f"Missing or unsupported dataset schema_version: {value!r}")
