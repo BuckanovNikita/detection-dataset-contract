@@ -1,7 +1,8 @@
 name: PyPI
 
 on:
-  # A maintainer pushes the version tag. The run uses this file as it is at the tagged commit.
+  # The release workflow pushes the version tag after each release commit on main. The run
+  # uses this file as it is at the tagged commit.
   push:
     tags: ['v*']
   # Upload an existing tag with this file as it is on main, after a fix here:

@@ -23,3 +23,43 @@ classifiers = [
 [project.urls]
 Repository = "https://github.com/sv-vibe/detection-dataset-contract"
 Issues = "https://github.com/sv-vibe/detection-dataset-contract/issues"
+
+[tool.semantic_release]
+tag_format = "v{version}"
+version_toml = ["pyproject.toml:project.version"]
+commit_parser = "conventional"
+# The default release commit message is not a conventional commit, so it would
+# fail any later check over the range.
+commit_message = "chore(release): {version}"
+# Author, committer and tagger of the release commit and annotated tag.
+commit_author = "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+no_git_verify = false
+# semantic-release runs only in GitHub Actions (.github/workflows/release.yml). It has
+# no build command: it stamps the version file and the changelog and pushes the release
+# commit and tag. The tag starts .github/workflows/pypi.yml, which builds and uploads.
+
+[tool.semantic_release.commit_parser_options]
+# GitHub squash merges list the merged commits in the body; read each one, so a PR
+# whose title is not a Conventional Commit still reaches the version and changelog.
+parse_squash_commits = true
+
+[tool.semantic_release.branches.main]
+match = "^main$"
+prerelease = false
+
+[tool.semantic_release.remote]
+ignore_token_for_push = true
+
+[tool.semantic_release.changelog]
+# "update" inserts each new release below the version-list marker and leaves
+# every existing entry as written.
+mode = "update"
+exclude_commit_patterns = [
+    '''chore(?:\([^)]*?\))?: .+''',
+    '''style(?:\([^)]*?\))?: .+''',
+]
+
+[tool.semantic_release.changelog.default_templates]
+changelog_file = "CHANGELOG.md"
+output_format = "md"
+mask_initial_release = false
